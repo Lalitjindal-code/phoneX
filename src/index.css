@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-white antialiased overflow-hidden min-h-screen relative;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    /* Animated background gradient */
+    background: radial-gradient(circle at top left, rgba(0,242,254,0.05) 0%, transparent 40%),
+                radial-gradient(circle at bottom right, rgba(176,38,255,0.05) 0%, transparent 40%),
+                #0a0a0f;
+  }
+
+  /* Grid lines for futuristic feel */
+  body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-panel backdrop-blur-md border border-white/10 rounded-2xl shadow-glass relative overflow-hidden;
+  }
+  
+  .glass-panel::before {
+    content: '';
+    @apply absolute inset-0 bg-glass-gradient opacity-50 pointer-events-none;
+  }
+
+  .neon-text-cyan {
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.5), 0 0 20px rgba(0, 242, 254, 0.3);
+  }
+
+  .neon-border {
+    @apply relative;
+  }
+  
+  .neon-border::after {
+    content: '';
+    @apply absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-accent-cyan to-accent-purple opacity-20 blur-sm -z-10 transition-opacity duration-300;
+  }
+  
+  .neon-border:hover::after {
+    @apply opacity-60;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.5);
+}
